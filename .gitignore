@@ -1,0 +1,20 @@
+# Python
+*.pyc
+__pycache__
+.venv/
+venv/
+
+# Git
+*.git
+
+# VSCode
+*.vscode/
+
+# uv
+*.lock
+
+# Setuptools
+*.egg-info
+
+# MacOS
+*.DS_Store
