@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 60px;
+    font-family: Arial, sans-serif;
+}
+
+.menu-jogo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background-color: #1a1a1a;
+    z-index: 1000;
+}
+
+.menu-esquerda,
+.menu-direita {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-link {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.menu-btn {
+    background: transparent;
+    border: 1px solid #f0f0f0;
+    color: #f0f0f0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Popup */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-overlay.ativo {
+    display: flex;
+}
+
+.popup-conteudo {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.popup-conteudo h2 {
+    text-align: center;
+    font-size: 28px;
+}
+
+.popup-fechar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
