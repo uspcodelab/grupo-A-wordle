@@ -5,8 +5,17 @@
 }
 html, body{
     height: 100%; 
-    padding-top: 60px;
+    /*padding-top: 60px;*/
     font-family: Arial,Helvetica, sans-serif;
+}
+
+header{
+    border-bottom: 1px solid rgb(58,58,60);
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
 }
 
 .menu-jogo {
@@ -58,10 +67,7 @@ html, body{
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-h1 {
-    text-align: center;
-    margin-top: 30px;
-}
+
 
 /* Popup */
 .popup-overlay {
@@ -126,9 +132,7 @@ h1 {
     height: 100%;
 }
 
-header{
-    border-bottom: 1px solid rgb(58,58,60);
-}
+
 
 #title{
     color:gainsboro;
