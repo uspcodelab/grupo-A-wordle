@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body{
+    height: 100%; 
+    /*padding-top: 60px;*/
+    font-family: Arial,Helvetica, sans-serif;
+}
+
+header{
+    border-bottom: 1px solid rgb(58,58,60);
+}
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.menu-jogo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background-color: #1a1a1a;
+    z-index: 1000;
+}
+
+.menu-esquerda,
+.menu-direita {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-link {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.menu-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.menu-btn {
+    background: transparent;
+    border: 1px solid #f0f0f0;
+    color: #f0f0f0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-overlay.ativo {
+    display: flex;
+}
+
+.popup-conteudo {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.popup-conteudo h2 {
+    text-align: center;
+    font-size: 28px;
+}
+
+.popup-fechar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.grafico-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    height: 200px;
+    padding: 20px 10px 0;
+    border-bottom: 2px solid #ccc;
+    margin-top: 16px;
+}
+
+.grafico-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    flex: 1;
+}
+
+.grafico-valor {
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.grafico-barra {
+    width: 100%;
+    max-width: 40px;
+    background-color: #538d4e;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.4s ease;
+}
+
+.grafico-rotulo {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+
+#container{
+    display: flex;
+    background-color: black;
+    height: 100%;
+    flex-direction: column;
+    align-items: center; 
+}
+
+#game{
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    width: 100%;
+    max-width: 500px; 
+    height: 100%;
+}
+
+
+
+#title{
+    color:gainsboro;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0.4rem 0 0.4rem 0; 
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+
+}
+
+#board-container{
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    overflow:hidden; 
+}
+
+#board{
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    grid-template-rows: repeat(6, 1fr); 
+    grid-gap: 5px; /*espaço entre as células*/
+    padding: 25px; /*espaço interno do board*/
+    box-sizing: border-box; 
+
+}
+
+.tile{
+    min-width: 60px;
+    min-height: 60px;
+    border: 2px solid rgb(58,58,60);
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    font-size: 36px; 
+    font-weight: bold;
+    color: gainsboro;
+    text-transform: uppercase; 
+}
+
+
+#keyboard-container{
+    height: 200px;
+}
+.keyboard-row{
+    display: flex;
+    justify-content: center; 
+    width: 100%;
+    margin: 0 auto 8px; 
+    touch-action: manipulation; 
+}
+
+
+.keyboard-row button{
+    font-family: inherit; /*para que o botão herde a fonte do body*/
+    font-weight: bold;
+    border: 0;
+    padding: 0;
+    height: 58px;
+    cursor: pointer; /*para que o cursor mude quando passar por cima do botão*/
+    background-color: rgb(129,131,132);
+    color: rgb(215,218,220);
+    flex-grow: 1; /*para que o botão ocupe todo o espaço disponível*/
+    margin-right: 6px; /*espaço entre os botões*/
+    border-radius: 4px; /*para que os botões tenham bordas arredondadas*/
+    user-select: none; /*para que o usuário não consiga selecionar o texto do botão*/
+    
+}
+
+.keyboard-row button.wide-button{
+    flex-grow: 1.5; /*para que o botão ocupe mais espaço*/
+}
+.spacer-half{
+    flex-grow: 0.5; /*para que o botão ocupe menos espaço*/ /*esse dois botões tornam a linha do meio menor que as outras*/
+}
