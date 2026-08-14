@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wordle - Codelab</title>
-
     <link rel="stylesheet" href="../style/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <script src="../scripts/main.js" defer></script>
     <title>Wordle - Codelab</title>
 </head>
+
 <body>
     <header class="menu-jogo">
         <nav class="menu-esquerda">
-            <a href="tradicional.html" class="menu-link">Tradicional</a>
-            <a href="x1.html" class="menu-link">X1</a>
+            <a href="index.html" class="menu-link">Tradicional</a>
+            <a href="x1.html" class="menu-link">X1</a> <!-- Adicionar o link para o modo X1 depois -->
         </nav>
 
         <nav class="menu-direita">
@@ -43,18 +42,21 @@
         <div class="popup-conteudo">
             <button class="popup-fechar" data-fechar="popup-estatisticas">&times;</button>
             <h2>Suas estatísticas</h2>
-            <div id="lista-estatisticas"></div>
+            <div id="grafico-estatisticas" class="grafico-container"></div>
         </div>
     </div>
+
     <div id="container">
         <div id="game">
          <header>
             <h1 id="title">Wordle - Codelab</h1>
          </header>
+         
          <div id="board-container">
             <div id="board"></div>
             <br>
         </div>
+
         <div id="keyboard-container">
             <div class="keyboard-row">
                     <button data-key="q">Q</button>
@@ -96,7 +98,7 @@
         </div>
 
     </div>
-    
+
      
 </body>
 </html>

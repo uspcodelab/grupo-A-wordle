@@ -67,9 +67,6 @@ h1 {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-
-
-/* Popup */
 .popup-overlay {
     display: none;
     position: fixed;
@@ -115,6 +112,48 @@ h1 {
     cursor: pointer;
     color: #333;
 }
+
+.grafico-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    height: 200px;
+    padding: 20px 10px 0;
+    border-bottom: 2px solid #ccc;
+    margin-top: 16px;
+}
+
+.grafico-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    flex: 1;
+}
+
+.grafico-valor {
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.grafico-barra {
+    width: 100%;
+    max-width: 40px;
+    background-color: #538d4e;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.4s ease;
+}
+
+.grafico-rotulo {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+
 #container{
     display: flex;
     background-color: black;
