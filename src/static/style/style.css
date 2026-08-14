@@ -1,0 +1,106 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+html, body{
+    height: 100%; 
+    font-family: Arial,Helvetica, sans-serif;
+}
+
+#container{
+    display: flex;
+    background-color: black;
+    height: 100%;
+    flex-direction: column;
+    align-items: center; 
+}
+
+#game{
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    width: 100%;
+    max-width: 500px; 
+    height: 100%;
+}
+
+header{
+    border-bottom: 1px solid rgb(58,58,60);
+}
+
+#title{
+    color:gainsboro;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0.4rem 0 0.4rem 0; 
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+
+}
+
+#board-container{
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    overflow:hidden; 
+}
+
+#board{
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    grid-template-rows: repeat(6, 1fr); 
+    grid-gap: 5px; /*espaço entre as células*/
+    padding: 25px; /*espaço interno do board*/
+    box-sizing: border-box; 
+
+}
+
+.tile{
+    min-width: 60px;
+    min-height: 60px;
+    border: 2px solid rgb(58,58,60);
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    font-size: 36px; 
+    font-weight: bold;
+    color: gainsboro;
+    text-transform: uppercase; 
+}
+
+
+#keyboard-container{
+    height: 200px;
+}
+.keyboard-row{
+    display: flex;
+    justify-content: center; 
+    width: 100%;
+    margin: 0 auto 8px; 
+    touch-action: manipulation; 
+}
+
+
+.keyboard-row button{
+    font-family: inherit; /*para que o botão herde a fonte do body*/
+    font-weight: bold;
+    border: 0;
+    padding: 0;
+    height: 58px;
+    cursor: pointer; /*para que o cursor mude quando passar por cima do botão*/
+    background-color: rgb(129,131,132);
+    color: rgb(215,218,220);
+    flex-grow: 1; /*para que o botão ocupe todo o espaço disponível*/
+    margin-right: 6px; /*espaço entre os botões*/
+    border-radius: 4px; /*para que os botões tenham bordas arredondadas*/
+    user-select: none; /*para que o usuário não consiga selecionar o texto do botão*/
+    
+}
+
+.keyboard-row button.wide-button{
+    flex-grow: 1.5; /*para que o botão ocupe mais espaço*/
+}
+.spacer-half{
+    flex-grow: 0.5; /*para que o botão ocupe menos espaço*/ /*esse dois botões tornam a linha do meio menor que as outras*/
+}
