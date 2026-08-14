@@ -3,17 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Worlde - Codelab</title>
+    <title>Wordle - Codelab</title>
 
-    <link rel="stylesheet" href="static/style/style.css"> 
-          <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-  />
-    <script src="static/scripts/main.js" defer></script>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="../scripts/main.js" defer></script>
     <title>Wordle - Codelab</title>
 </head>
 <body>
+    <header class="menu-jogo">
+        <nav class="menu-esquerda">
+            <a href="tradicional.html" class="menu-link">Tradicional</a>
+            <a href="x1.html" class="menu-link">X1</a>
+        </nav>
+
+        <nav class="menu-direita">
+            <button class="menu-btn" id="btn-tutorial">Tutorial</button>
+            <button class="menu-btn" id="btn-estatisticas">Estatísticas</button>
+        </nav>
+    </header>
+
+    <h1>WORDLE - CODELAB</h1>
+
+    <div class="popup-overlay" id="popup-tutorial">
+        <div class="popup-conteudo">
+            <button class="popup-fechar" data-fechar="popup-tutorial">&times;</button>
+            <h2>Como jogar?</h2>
+            <p>
+                Dê um palpite para a palavra do dia. <br>
+                Seu palpite deve ter 5 letras e ser uma palavra existente. <br>
+                Você deve acertar a palavra em 6 palpites ou menos para ganhar! <br>
+                Após o palpite, os caracteres mudarão de cor. <br>
+                Se o caracter ficar cinza, a palavra do dia não contém aquele caracter. <br>
+                Se o caracter ficar amarelo, a palavra contém aquele caracter, mas em outra posição. <br>
+                Se o caracter ficar verde, ele está na posição correta!
+            </p>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="popup-estatisticas">
+        <div class="popup-conteudo">
+            <button class="popup-fechar" data-fechar="popup-estatisticas">&times;</button>
+            <h2>Suas estatísticas</h2>
+            <div id="lista-estatisticas"></div>
+        </div>
+    </div>
     <div id="container">
         <div id="game">
          <header>

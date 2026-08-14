@@ -101,3 +101,12 @@ function update() {
 }
 
 });
+
+ * Código baseado nos tutoriais
+ * Build a Wordle Clone in JavaScript HTML CSS by kenny Yip Coding <https://www.youtube.com/watch?v=ckjRsPaWHX80>
+ * Build a Wordle clone using HTML, CSS & Javascript! <https://www.youtube.com/watch?v=j7OhcuZQ-q8> 
+ * 
+ * Tirei alguns aspectos que seriam atribuições do back-end como lidar a palavra está correta, se o jogo acabou
+ * 
+ * 
+ */
