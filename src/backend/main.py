@@ -10,7 +10,12 @@ from backend.config import STATIC_DIR, PAGES_DIR, LISTA_DE_PALAVRAS
 from backend.classes import PartidaResponse, ResultadoLetra, Tentativa
 from backend.game import escolher_palavra, verificar_tentativa
 
-partidas_ativas = {'b043e117-5480-45a2-bde4-bd53a61d9d31': 'PULGA'} ##  e palavra do dia fixado para testes
+partidas_ativas = {
+    "b043e117-5480-45a2-bde4-bd53a61d9d31": {
+        "palavra_secreta": "PULGA",
+        "tentativas_restantes": 6
+    }
+} ##  e palavra do dia fixado para testes
 ## partidas_ativas = {}
 
 
@@ -31,7 +36,10 @@ async def iniciar_partida():
     game_id = str(uuid.uuid4())
     palavra_sorteada = escolher_palavra()
 
-    partidas_ativas[game_id] = palavra_sorteada
+    partidas_ativas[game_id] = {
+        "palavra_secreta": palavra_sorteada,
+        "tentativas_restantes": 6
+    }
 
     return PartidaResponse(game_id=game_id)
 
@@ -39,12 +47,20 @@ async def iniciar_partida():
 async def receber_tentativa(tentativa: Tentativa):
     if tentativa.game_id not in partidas_ativas:
         raise HTTPException(status_code=404, detail="Partida não encontrada")
+
+    dados_partida = partidas_ativas[tentativa.game_id]
+
+    if dados_partida["tentativas_restantes"] <= 0:
+        raise HTTPException(status_code=403, detail="Game Over: Sem tentativas restantes")
     
 
-    palavra_secreta = partidas_ativas[tentativa.game_id]
+    palavra_secreta = dados_partida["palavra_secreta"]
     chute = tentativa.palavra.upper()
 
     resultado = verificar_tentativa(chute, palavra_secreta)
+
+    dados_partida["tentativas_restantes"] -= 1
+    
     return resultado
 
 def main():
