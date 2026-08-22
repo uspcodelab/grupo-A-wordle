@@ -10,13 +10,16 @@ from backend.config import STATIC_DIR, PAGES_DIR, LISTA_DE_PALAVRAS
 from backend.classes import PartidaResponse, ResultadoLetra, Tentativa
 from backend.game import escolher_palavra, verificar_tentativa
 
+"""
 partidas_ativas = {
     "b043e117-5480-45a2-bde4-bd53a61d9d31": {
         "palavra_secreta": "PULGA",
         "tentativas_restantes": 6
     }
-} ##  e palavra do dia fixado para testes
-## partidas_ativas = {}
+} ##  game_id e palavra do dia fixado para testes
+"""
+
+partidas_ativas = {}
 
 
 app = FastAPI()
@@ -40,6 +43,8 @@ async def iniciar_partida():
         "palavra_secreta": palavra_sorteada,
         "tentativas_restantes": 6
     }
+
+    print("partidas_ativas =>", partidas_ativas)
 
     return PartidaResponse(game_id=game_id)
 
