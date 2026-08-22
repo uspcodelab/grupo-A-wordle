@@ -10,7 +10,9 @@ from backend.config import STATIC_DIR, PAGES_DIR, LISTA_DE_PALAVRAS
 from backend.classes import PartidaResponse, ResultadoLetra, Tentativa
 from backend.game import escolher_palavra, verificar_tentativa
 
-partidas_ativas = {}
+partidas_ativas = {'b043e117-5480-45a2-bde4-bd53a61d9d31': 'PULGA'} ##  e palavra do dia fixado para testes
+## partidas_ativas = {}
+
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -34,9 +36,10 @@ async def iniciar_partida():
     return PartidaResponse(game_id=game_id)
 
 @app.post("/api/tentar", response_model=list[ResultadoLetra])
-async def verificar_palavra(tentativa: Tentativa):
+async def receber_tentativa(tentativa: Tentativa):
     if tentativa.game_id not in partidas_ativas:
         raise HTTPException(status_code=404, detail="Partida não encontrada")
+    
 
     palavra_secreta = partidas_ativas[tentativa.game_id]
     chute = tentativa.palavra.upper()

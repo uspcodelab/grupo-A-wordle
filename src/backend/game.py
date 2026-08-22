@@ -45,7 +45,17 @@ def verificar_tentativa(tentativa: str, palavra: str) -> list[str]:
                     letras_descobertas[letra_palavra] = True
                     break  
 
-    return cor
+    resposta_estruturada = []
+    
+    for i in range(5):
+        # um dicionário para cada posição
+        item = {
+            "letra": tentativa[i],
+            "status": cor[i]
+        }
+        resposta_estruturada.append(item)
+        
+    return resposta_estruturada
 
 """
 palavra = escolher_palavra()
