@@ -52,14 +52,16 @@ function renderizarGrafico() {
 
 // Event handlers
 
-document.getElementById("btn-tutorial").addEventListener("click", () => {
-    document.getElementById("popup-tutorial").classList.add("ativo");
-});
+const btnTutorial   = document.getElementById("btn-tutorial");
+const popupTutorial = document.getElementById("popup-tutorial");
+btnTutorial.addEventListener("click", () => popupTutorial.classList.add("ativo"));
 
-document.getElementById("btn-estatisticas").addEventListener("click", () => {
-    renderizarGrafico(); // Monta o gráfico de barras
-    document.getElementById("popup-estatisticas").classList.add("ativo");
-});
+const btnEstat   = document.getElementById("btn-estatisticas");
+const popupEstat = document.getElementById("popup-estatisticas");
+btnEstat.addEventListener("click", () => {
+    renderizarGrafico();
+    popupEstat.classList.add("ativo");
+})
 
 // Fechar popups pelo botão X
 document.querySelectorAll(".popup-fechar").forEach((botao) => {
