@@ -33,7 +33,7 @@ async def root() -> FileResponse:
 
 ### API
 
-@app.post("/api/iniciar", response_model=PartidaResponse)
+@app.post("/iniciar", response_model=PartidaResponse)
 async def iniciar_partida():
     """ Cria um novo jogo, escolhe uma palavra e devolve o id do jogo """
     game_id = str(uuid.uuid4())
@@ -48,7 +48,7 @@ async def iniciar_partida():
 
     return PartidaResponse(game_id=game_id)
 
-@app.post("/api/tentar", response_model=list[ResultadoLetra])
+@app.post("/tentar", response_model=list[ResultadoLetra])
 async def receber_tentativa(tentativa: Tentativa):
     if tentativa.game_id not in partidas_ativas:
         raise HTTPException(status_code=404, detail="Partida não encontrada")
@@ -58,7 +58,6 @@ async def receber_tentativa(tentativa: Tentativa):
     if dados_partida["tentativas_restantes"] <= 0:
         raise HTTPException(status_code=403, detail="Game Over: Sem tentativas restantes")
     
-
     palavra_secreta = dados_partida["palavra_secreta"]
     chute = tentativa.palavra.upper()
 
@@ -69,4 +68,4 @@ async def receber_tentativa(tentativa: Tentativa):
     return resultado
 
 def main():
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run(app, host="127.0.0.1", port=8000, reload=True)
