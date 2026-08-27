@@ -1,5 +1,3 @@
-let gameId;
-
 export async function startGame() {
     try {
         const response = await fetch(`/iniciar`, {
@@ -7,25 +5,28 @@ export async function startGame() {
         });
 
         const data = await response.json();
-        gameId = data.game_id;
+        return data.game_id;
     } catch(error) {
         console.log(error);
     }
 }
 
-async function tryAnswer() {
+export async function tryWord(gameId, word) {
     try { 
         const response = await fetch('/tentar', {
             method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify({
                 game_id: gameId,
-                palavra: 
+                palavra: word
             })
         })
 
         const data = await response.json();
 
-        console.log(data);
+        return data;
     } catch(error) {
         console.log(error);
     }

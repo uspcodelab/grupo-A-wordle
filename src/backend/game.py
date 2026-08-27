@@ -56,15 +56,3 @@ def verificar_tentativa(tentativa: str, palavra: str) -> list[str]:
         resposta_estruturada.append(item)
         
     return resposta_estruturada
-
-"""
-palavra = escolher_palavra()
-print(palavra)
-print(verificar_tentativa("LEIGO", palavra))
-print(verificar_tentativa("JUNTA", palavra))
-
-PULGA
-['amarela', 'cinza', 'cinza', 'verde', 'cinza']
-['cinza', 'verde', 'cinza', 'cinza', 'verde']
-
-"""
